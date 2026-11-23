@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <!--
+    A plugin for the end-to-end test only (e2e/run.sh), never shipped: installed beside the
+    sattle.me payment method in a test shop, it replaces the plugin's one way to the SDK
+    (ISattlemeGateway) with a fake whose payments the test makes. The shipped plugin has no switch
+    for it: only installing this other plugin does it.
+  -->
+  <PropertyGroup>
+    <AssemblyName>Misc.SattlemeE2e</AssemblyName>
+    <RootNamespace>Misc.SattlemeE2e</RootNamespace>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
+    <IsPackable>false</IsPackable>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <PreserveCompilationContext>false</PreserveCompilationContext>
+  </PropertyGroup>
+
+  <Import Project="$(GrandNodeSrc)Build/Grand.Plugin.props" />
+
+  <ItemGroup>
+    <!-- The payment method's assemblies: GrandNode loads them from the payment method's folder. -->
+    <ProjectReference Include="../../src/Payments.Sattleme/Payments.Sattleme.csproj" Private="false" />
+    <ProjectReference Include="../../src/Embedded/Checkout/Payments.Sattleme.Sdk.csproj" Private="false" />
+  </ItemGroup>
+
+  <!-- Its archive, as the payment method's: artifacts/<configuration>/Misc.SattlemeE2e.zip, a root folder entry first. -->
+  <Target Name="PackageE2ePlugin" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true'">
+    <PropertyGroup>
+      <E2eArchive>$(RepositoryRoot)artifacts/$(Configuration)/Misc.SattlemeE2e.zip</E2eArchive>
+    </PropertyGroup>
+    <Exec Command="python3 -I -c &quot;import sys, zipfile; z = zipfile.ZipFile(sys.argv[1], 'w', zipfile.ZIP_DEFLATED); z.writestr('Misc.SattlemeE2e/', ''); z.write(sys.argv[2], 'Misc.SattlemeE2e/Misc.SattlemeE2e.dll'); z.close()&quot; &quot;$(E2eArchive)&quot; &quot;$(OutDir)Misc.SattlemeE2e.dll&quot;" />
+  </Target>
+
+</Project>

@@ -1,0 +1,44 @@
+@model ConfigurationModel
+@* The settings, shared by the admin's page and a store manager's. The key's field never holds a
+   value: a saved key is never shown again. Every text below is encoded by Razor. *@
+<div asp-validation-summary="All"></div>
+<div class="note note-info">
+    <p>@Loc["Plugins.Payments.Sattleme.Configure.Intro"]</p>
+    @if (Model.CurrencyWarning is not null)
+    {
+        <p class="text-danger">@Model.CurrencyWarning</p>
+    }
+</div>
+<admin-card>
+    <div class="grand-fields">
+        <admin-field asp-for="Enabled"/>
+        <admin-field asp-for="IntegrationKey" hint="@($"{Model.KeyStatus} {Loc["Plugins.Payments.Sattleme.Fields.IntegrationKey.Hint"]}")">
+            <input id="IntegrationKey" name="IntegrationKey" type="password" class="form-control" autocomplete="new-password" spellcheck="false">
+        </admin-field>
+        <admin-field asp-for="RemoveKey"/>
+    </div>
+</admin-card>
+<admin-card>
+    <div class="grand-fields grand-fields--2col">
+        <admin-field asp-for="MinutesToPay" size="sm"/>
+        <admin-field asp-for="DisplayOrder" size="sm"/>
+        <admin-field asp-for="AdditionalFee" size="md"/>
+        <admin-field asp-for="AdditionalFeePercentage"/>
+    </div>
+</admin-card>
+<admin-card>
+    <p>@Loc["Plugins.Payments.Sattleme.Configure.Texts"]</p>
+    @for (var i = 0; i < Model.Texts.Count; i++)
+    {
+        <fieldset class="mb-3">
+            <legend class="h6">@Model.Texts[i].LanguageName</legend>
+            <input type="hidden" name="Texts[@i].LanguageId" value="@Model.Texts[i].LanguageId">
+            <div class="grand-fields">
+                <admin-field asp-for="Texts[i].Title"/>
+                <admin-field asp-for="Texts[i].Description">
+                    <textarea id="Texts_@(i)__Description" name="Texts[@i].Description" class="form-control" rows="3">@Model.Texts[i].Description</textarea>
+                </admin-field>
+            </div>
+        </fieldset>
+    }
+</admin-card>

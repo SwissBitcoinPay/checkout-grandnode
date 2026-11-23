@@ -1,0 +1,19 @@
+@model ConfigurationModel
+@{
+    Layout = "_AdminLayout";
+    ViewBag.Title = Loc["Plugins.Payments.Sattleme.Configure.Title"];
+}
+<input id="active-menu-item" type="hidden" value="/Admin/Payment/Methods"/>
+<form asp-area="Admin" asp-controller="Sattleme" asp-action="Configure" method="post" autocomplete="off">
+    <admin-page title="@Loc["Plugins.Payments.Sattleme.Configure.Title"]" icon="bi-currency-bitcoin">
+        <page-actions>
+            <button type="submit" name="save" class="btn btn-primary">
+                <i class="bi bi-check-lg"></i> @Loc["Admin.Common.Save"]
+            </button>
+        </page-actions>
+
+        @await Component.InvokeAsync("StoreScope")
+
+        <partial name="~/Areas/Admin/Views/Sattleme/_Settings.cshtml" model="Model"/>
+    </admin-page>
+</form>

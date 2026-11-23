@@ -1,0 +1,127 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <!--
+    The plugin, built as GrandNode's own plugins are (src/Plugins/Payments.StripeCheckout in its
+    source): a Razor class library whose views are compiled into its assembly, referencing GrandNode's
+    projects through GrandNode's src/Build/Grand.Plugin.props, here from its source at the pinned tag
+    ($(GrandNodeDir), scripts/grandnode.sh). That file keeps GrandNode's assemblies out of the output
+    (the host has them). The embedded SDK and its dependencies are copied (src/Embedded).
+    GrandNode's Grand.Common.props is not imported: it would set the version to GrandNode's own.
+  -->
+  <PropertyGroup>
+    <AssemblyName>Payments.Sattleme</AssemblyName>
+    <RootNamespace>Payments.Sattleme</RootNamespace>
+    <Description>Bitcoin payments, with Lightning or on-chain, straight to the merchant's sattle.me wallet.</Description>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
+    <IsPackable>false</IsPackable>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <PreserveCompilationContext>false</PreserveCompilationContext>
+  </PropertyGroup>
+
+  <Import Project="$(GrandNodeSrc)Build/Grand.Plugin.props" />
+
+  <ItemGroup>
+    <Using Include="System.Globalization" />
+    <Using Include="System.Text" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Embedded/Secp256k1/Payments.Sattleme.Secp256k1.csproj" />
+    <ProjectReference Include="../Embedded/Checkout/Payments.Sattleme.Sdk.csproj" />
+    <ProjectReference Include="../Embedded/QrCode/Payments.Sattleme.QrCode.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The texts, read from the assembly when the plugin is installed (Services/PluginTexts.cs). -->
+    <EmbeddedResource Include="Localization/*.xml" LogicalName="Payments.Sattleme.Localization.%(Filename).xml" />
+    <None Remove="logo.png;Content/**" />
+    <Content Remove="Content/**" />
+    <None Include="logo.png;Content/pay.js;Content/pay.css" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!--
+    The plugin's archive, as GrandNode installs it (Admin → Plugins → Local plugins → Upload): one
+    root folder, Payments.Sattleme, with an entry of its own (GrandNode's PluginController.Upload
+    requires exactly one root directory entry), holding the plugin's assembly first (the upload loads
+    the archive's assemblies in its order until it finds the one of the plugin). Only what the plugin
+    needs goes in, named one by one: its four assemblies (no Sattleme.Checkout.dll nor
+    NBitcoin.Secp256k1.dll: README.md, "The SDK in the plugin"), its logo, script and style, and the
+    licenses. artifacts/<configuration>/stage/Payments.Sattleme/ is the folder,
+    artifacts/<configuration>/Payments.Sattleme-<version>.zip the archive, the same for a given
+    build (sorted entries, one fixed time); the tests check both.
+  -->
+  <PropertyGroup>
+    <PluginPackageRoot>$(RepositoryRoot)artifacts/$(Configuration)/</PluginPackageRoot>
+    <PluginPackageStage>$(PluginPackageRoot)stage/</PluginPackageStage>
+    <PluginPackageDir>$(PluginPackageStage)Payments.Sattleme/</PluginPackageDir>
+    <PluginArchive>$(PluginPackageRoot)Payments.Sattleme-$(Version).zip</PluginArchive>
+  </PropertyGroup>
+
+  <UsingTask TaskName="WritePluginArchive"
+             TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Root ParameterType="System.String" Required="true" />
+      <Files ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <Archive ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System" />
+      <Using Namespace="System.Collections.Generic" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.IO.Compression" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        // Root/ first, then the files in the order given, each folder's entry before its first file.
+        var time = new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero);
+        var folders = new HashSet<string>(StringComparer.Ordinal);
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(Archive)));
+        using (var stream = File.Create(Archive))
+        using (var zip = new ZipArchive(stream, ZipArchiveMode.Create))
+        {
+          Action<string> folder = null;
+          folder = name =>
+          {
+            var slash = name.LastIndexOf('/', name.Length - 2);
+            if (slash > 0)
+              folder(name.Substring(0, slash + 1));
+            if (folders.Add(name))
+              zip.CreateEntry(name).LastWriteTime = time;
+          };
+          foreach (var file in Files)
+          {
+            var name = Root + "/" + file.GetMetadata("ArchivePath");
+            folder(name.Substring(0, name.LastIndexOf('/') + 1));
+            var entry = zip.CreateEntry(name, CompressionLevel.Optimal);
+            entry.LastWriteTime = time;
+            using (var source = File.OpenRead(file.ItemSpec))
+            using (var target = entry.Open())
+              source.CopyTo(target);
+          }
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="PackagePlugin" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true'">
+    <ItemGroup>
+      <PluginFile Include="$(OutDir)Payments.Sattleme.dll" ArchivePath="Payments.Sattleme.dll" />
+      <PluginFile Include="$(OutDir)Payments.Sattleme.Sdk.dll" ArchivePath="Payments.Sattleme.Sdk.dll" />
+      <PluginFile Include="$(OutDir)Payments.Sattleme.Secp256k1.dll" ArchivePath="Payments.Sattleme.Secp256k1.dll" />
+      <PluginFile Include="$(OutDir)Payments.Sattleme.QrCode.dll" ArchivePath="Payments.Sattleme.QrCode.dll" />
+      <PluginFile Include="logo.png" ArchivePath="logo.png" />
+      <PluginFile Include="Content/pay.css" ArchivePath="Content/pay.css" />
+      <PluginFile Include="Content/pay.js" ArchivePath="Content/pay.js" />
+      <PluginFile Include="$(RepositoryRoot)LICENSE" ArchivePath="licenses/LICENSE" />
+      <PluginFile Include="$(RepositoryRoot)sdk/LICENSE" ArchivePath="licenses/Sattleme.Checkout.LICENSE" />
+      <PluginFile Include="$(RepositoryRoot)vendor/NBitcoin.Secp256k1/LICENSE" ArchivePath="licenses/NBitcoin.Secp256k1.LICENSE" />
+      <PluginFile Include="$(RepositoryRoot)vendor/QrCodeGenerator/LICENSE" ArchivePath="licenses/QrCodeGenerator.LICENSE" />
+    </ItemGroup>
+    <Error Condition="!Exists('%(PluginFile.Identity)')" Text="Missing from the plugin: %(PluginFile.Identity)" />
+    <RemoveDir Directories="$(PluginPackageStage)" />
+    <Copy SourceFiles="@(PluginFile)" DestinationFiles="@(PluginFile->'$(PluginPackageDir)%(ArchivePath)')" />
+    <WritePluginArchive Root="Payments.Sattleme" Files="@(PluginFile)" Archive="$(PluginArchive)" />
+    <Message Importance="high" Text="Payments.Sattleme -> $(PluginArchive)" />
+  </Target>
+
+</Project>

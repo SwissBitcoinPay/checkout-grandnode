@@ -1,0 +1,56 @@
+<Project>
+  <!--
+    Every project of this repository: GrandNode 2.4's framework (net10.0), the same compiler and
+    the same rules, warnings as errors. GrandNode's own projects, built from its source in
+    $(GrandNodeDir), use their own Directory.Build.props and props (src/Build), never this one.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <MSBuildTreatWarningsAsErrors>true</MSBuildTreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <Deterministic>true</Deterministic>
+    <Features>strict</Features>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- XML documentation everywhere: the build reports unused usings (IDE0005) only with it. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Authors>sattle.me</Authors>
+    <Company>sattle.me</Company>
+    <Copyright>Copyright (c) 2026 Swiss Bitcoin Pay Sàrl</Copyright>
+    <Product>sattle.me for GrandNode</Product>
+    <Version>1.0.0</Version>
+    <RepositoryUrl>https://github.com/sattleme/checkout-grandnode</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <!-- Packages: one version each (Directory.Packages.props), every restore from the lockfiles. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!-- In CI (and scripts/check.sh), a restore that would change a lockfile fails. -->
+    <RestoreLockedMode Condition="'$(CI)' == 'true'">true</RestoreLockedMode>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <!--
+      NuGet's audit of this repository's own packages (a vulnerable one fails the build). GrandNode's
+      packages are the host's: the plugin ships none of them (README.md, "Dependencies").
+    -->
+    <NuGetAuditMode>direct</NuGetAuditMode>
+  </PropertyGroup>
+
+  <!--
+    GrandNode's source at its pinned commit (scripts/grandnode.sh fetches it): the plugin is built
+    against GrandNode's projects, as GrandNode's own plugins are (src/Build/Grand.Plugin.props).
+    Another place: the environment variable GRANDNODE_DIR, or -p:GrandNodeDir=….
+  -->
+  <PropertyGroup>
+    <RepositoryRoot>$(MSBuildThisFileDirectory)</RepositoryRoot>
+    <GrandNodeDir Condition="'$(GrandNodeDir)' == ''">$(GRANDNODE_DIR)</GrandNodeDir>
+    <GrandNodeDir Condition="'$(GrandNodeDir)' == ''">$(RepositoryRoot).grandnode</GrandNodeDir>
+    <GrandNodeDir>$([MSBuild]::EnsureTrailingSlash('$(GrandNodeDir)'))</GrandNodeDir>
+    <GrandNodeSrc>$(GrandNodeDir)src/</GrandNodeSrc>
+  </PropertyGroup>
+</Project>

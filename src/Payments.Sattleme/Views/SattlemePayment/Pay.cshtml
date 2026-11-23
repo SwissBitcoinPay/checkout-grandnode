@@ -1,0 +1,148 @@
+@model PaymentPageModel
+@inject IPageHeadBuilder pagebuilder
+@{
+    Layout = "_SingleColumn";
+    pagebuilder.AddTitleParts(Loc["Plugins.Payments.Sattleme.Pay.Title", Model.OrderNumber]);
+    var underpaid = Model.Phase == "underpaid";
+}
+@section meta {
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+}
+@section head {
+    <link rel="stylesheet" href="@(SattlemeDefaults.ContentPath)pay.css">
+}
+<script defer asp-location="Footer" asp-src="@(SattlemeDefaults.ContentPath)pay.js" asp-order="1000"></script>
+<div class="page sattleme-pay mb-3"
+     id="sattleme-pay"
+     data-status-url="@Model.StatusUrl"
+     data-version="@Model.Version"
+     data-poll="@Model.PollSeconds"
+     data-seconds-left="@Model.SecondsLeft"
+     data-copied="@Loc["Plugins.Payments.Sattleme.Pay.Copied"]">
+    <h1 class="generalTitle h2">@Loc["Plugins.Payments.Sattleme.Pay.Title", Model.OrderNumber]</h1>
+    <div class="card">
+        <div class="card-body">
+            @if (Model.Refusal is not null)
+            {
+                <div class="alert alert-warning sattleme-pay-refusal" role="alert">@Model.Refusal</div>
+            }
+            @switch (Model.Phase)
+            {
+                case "open":
+                case "underpaid":
+                    @if (underpaid)
+                    {
+                        <p class="sattleme-pay-notice">@Loc["Plugins.Payments.Sattleme.Pay.Underpaid", Model.ReceivedSats, Model.Sats]</p>
+                    }
+                    <div class="sattleme-pay-amount">
+                        <span class="sattleme-pay-label">@Loc[underpaid ? "Plugins.Payments.Sattleme.Pay.RemainingAmount" : "Plugins.Payments.Sattleme.Pay.Amount"]</span>
+                        <strong class="sattleme-pay-sats">@Model.ToPaySats sats</strong>
+                        <span class="sattleme-pay-btc">@Model.ToPayBtc BTC</span>
+                        @if (!underpaid && Model.Price is not null)
+                        {
+                            <span class="sattleme-pay-price">@Loc["Plugins.Payments.Sattleme.Pay.OrderTotal", Model.Price]</span>
+                        }
+                    </div>
+                    @if (Model.Uri is null)
+                    {
+                        <p class="sattleme-pay-notice">@Loc["Plugins.Payments.Sattleme.Pay.RestPreparing"]</p>
+                    }
+                    else
+                    {
+                        <div class="sattleme-pay-code">
+                            @if (Model.QrSvg is not null)
+                            {
+                                <a class="sattleme-pay-qr" href="@Model.Uri" title="@Loc["Plugins.Payments.Sattleme.Pay.OpenWallet"]">@Html.Raw(Model.QrSvg)</a>
+                            }
+                            <p class="sattleme-pay-scan">@Loc["Plugins.Payments.Sattleme.Pay.Scan"]</p>
+                            <a class="btn btn-info sattleme-pay-open" href="@Model.Uri">@Loc["Plugins.Payments.Sattleme.Pay.OpenWallet"]</a>
+                        </div>
+                        <div class="sattleme-pay-time">
+                            <span class="sattleme-pay-label">@Loc["Plugins.Payments.Sattleme.Pay.TimeLeft"]</span>
+                            <strong data-countdown>@Model.TimeLeft</strong>
+                            <span>@Loc["Plugins.Payments.Sattleme.Pay.Until", Model.Until ?? ""]</span>
+                        </div>
+                        @if (Model.Lightning is not null)
+                        {
+                            <div class="sattleme-pay-copy mb-3">
+                                <label class="form-label" for="sattleme-lightning">@Loc["Plugins.Payments.Sattleme.Pay.LightningInvoice"]</label>
+                                <textarea class="form-control" id="sattleme-lightning" readonly rows="3" spellcheck="false">@Model.Lightning</textarea>
+                                <button type="button" class="btn btn-outline-secondary btn-sm mt-1" data-copy="sattleme-lightning" hidden>@Loc["Plugins.Payments.Sattleme.Pay.CopyLightning"]</button>
+                            </div>
+                        }
+                        @if (Model.Address is not null)
+                        {
+                            <div class="sattleme-pay-copy mb-3">
+                                <label class="form-label" for="sattleme-address">@Loc["Plugins.Payments.Sattleme.Pay.Address"]</label>
+                                <input class="form-control" id="sattleme-address" type="text" readonly spellcheck="false" value="@Model.Address">
+                                <button type="button" class="btn btn-outline-secondary btn-sm mt-1" data-copy="sattleme-address" hidden>@Loc["Plugins.Payments.Sattleme.Pay.CopyAddress"]</button>
+                                <p class="sattleme-pay-hint">@Loc["Plugins.Payments.Sattleme.Pay.SendExactly", Model.ToPayBtc]</p>
+                            </div>
+                        }
+                        @if (Model.HasOnchain)
+                        {
+                            <p class="sattleme-pay-hint">@Loc["Plugins.Payments.Sattleme.Pay.OnchainNote"]</p>
+                        }
+                    }
+                    break;
+                case "ended":
+                    <p class="sattleme-pay-notice">@Loc["Plugins.Payments.Sattleme.Pay.Ended"]</p>
+                    <p>@Loc["Plugins.Payments.Sattleme.Pay.EndedChecking"]</p>
+                    break;
+                case "unconfirmed":
+                    <p class="sattleme-pay-notice">@Loc["Plugins.Payments.Sattleme.Pay.Unconfirmed", Model.ReceivedSats]</p>
+                    <p>@Loc["Plugins.Payments.Sattleme.Pay.Confirmations", Model.Confirmations]</p>
+                    <p>@Loc["Plugins.Payments.Sattleme.Pay.CanClose"]</p>
+                    break;
+                case "arrived":
+                    <p class="sattleme-pay-notice">@Loc["Plugins.Payments.Sattleme.Pay.Arrived"]</p>
+                    <p>@Loc["Plugins.Payments.Sattleme.Pay.CanClose"]</p>
+                    break;
+                case "review":
+                    <p class="sattleme-pay-notice">@Loc["Plugins.Payments.Sattleme.Pay.Review"]</p>
+                    break;
+                case "paid":
+                    <p class="sattleme-pay-notice sattleme-pay-done">@Loc["Plugins.Payments.Sattleme.Pay.Paid"]</p>
+                    break;
+                case "expired":
+                    @if (Model.HasReceived)
+                    {
+                        <p class="sattleme-pay-notice">@Loc["Plugins.Payments.Sattleme.Pay.ExpiredUnderpaid", Model.ReceivedSats, Model.Sats]</p>
+                    }
+                    else
+                    {
+                        <p class="sattleme-pay-notice">@Loc["Plugins.Payments.Sattleme.Pay.Expired"]</p>
+                    }
+                    break;
+                case "cancelled":
+                    <p class="sattleme-pay-notice">@Loc["Plugins.Payments.Sattleme.Pay.Cancelled"]</p>
+                    break;
+                default:
+                    <p class="sattleme-pay-notice">@Loc["Plugins.Payments.Sattleme.Pay.None"]</p>
+                    break;
+            }
+
+            @if (Model.CanMakeNew)
+            {
+                <form method="post" action="@Model.NewInvoiceUrl" class="sattleme-pay-new">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="k" value="@Model.Token">
+                    <button type="submit" class="btn btn-info">@Loc[Model.Phase == "expired" ? "Plugins.Payments.Sattleme.Pay.NewInvoice" : "Plugins.Payments.Sattleme.Pay.GetInvoice"]</button>
+                </form>
+            }
+
+            @if (Model.PollSeconds is not null)
+            {
+                <p class="sattleme-pay-updates" hidden>@Loc["Plugins.Payments.Sattleme.Pay.Updates"]</p>
+                <form method="post" action="@Model.CheckUrl" class="sattleme-pay-check">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="k" value="@Model.Token">
+                    <button type="submit" class="btn btn-outline-secondary">@Loc["Plugins.Payments.Sattleme.Pay.Check"]</button>
+                </form>
+            }
+
+            <p class="sattleme-pay-back mt-3"><a href="@Model.OrderUrl">@Loc["Plugins.Payments.Sattleme.Pay.BackToOrder"]</a></p>
+        </div>
+    </div>
+</div>

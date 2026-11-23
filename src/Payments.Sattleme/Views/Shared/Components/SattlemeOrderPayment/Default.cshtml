@@ -1,0 +1,21 @@
+@model OrderPaymentModel
+@{
+    Layout = "";
+}
+<div class="sattleme-order-payment">
+    <p>
+        <strong>@Loc["Plugins.Payments.Sattleme.Order.Title"]</strong>
+        @if (Model.HasReceived)
+        {
+            @Loc["Plugins.Payments.Sattleme.Order.Status.expiredUnderpaid", Model.ReceivedSats, Model.Sats]
+        }
+        else
+        {
+            @Loc["Plugins.Payments.Sattleme.Order.Status." + Model.Phase, Model.Until ?? ""]
+        }
+    </p>
+    @if (Model.ShowPayLink)
+    {
+        <p><a class="btn btn-sm btn-info" href="@Model.PayUrl" rel="nofollow noreferrer">@Loc["Plugins.Payments.Sattleme.Order.Pay"]</a></p>
+    }
+</div>

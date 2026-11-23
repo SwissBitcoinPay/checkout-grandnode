@@ -1,0 +1,15 @@
+<Project>
+  <!--
+    The packages of this repository's own projects, one exact version each (README.md,
+    "Dependencies"); the lockfiles (packages.lock.json) pin what they bring, and CI restores them in
+    locked mode. The plugin itself references no package: GrandNode brings its framework, and the
+    SDK, NBitcoin.Secp256k1 and the QR code generator are compiled from their pinned sources.
+  -->
+  <ItemGroup>
+    <!-- The tests' packages, taken by hand (README.md, "Dependencies"): MSTest and Moq, as GrandNode's own tests. -->
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="MSTest.TestAdapter" Version="4.5.3" />
+    <PackageVersion Include="MSTest.TestFramework" Version="4.5.3" />
+    <PackageVersion Include="Moq" Version="4.21.0" />
+  </ItemGroup>
+</Project>

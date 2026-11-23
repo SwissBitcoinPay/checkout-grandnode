@@ -1,0 +1,79 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The plugin's tests (MSTest and Moq, as GrandNode's own tests), against GrandNode's assemblies built
+    from its pinned source. A test shop runs GrandNode's own services (orders, payments, settings,
+    languages, texts, e-mails) and its handlers of the commands the plugin sends (mark as paid,
+    cancel), on an in-memory LiteDB database through GrandNode's LiteDB repository; the SDK is faked
+    at the plugin's seam (ISattlemeGateway); the plugin's archive, built with the plugin, is checked as
+    it ships.
+  -->
+  <PropertyGroup>
+    <AssemblyName>Payments.Sattleme.Tests</AssemblyName>
+    <RootNamespace>Payments.Sattleme.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!--
+      Test names say what is tested, in words (CA1707, in .editorconfig), and need no XML comment of
+      their own (CS1591); their arrays of expected values are written where they are compared (CA1861).
+    -->
+    <NoWarn>$(NoWarn);CS1591;CA1861</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="System.Globalization" />
+    <Using Include="System.Text" />
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="MSTest.TestAdapter" />
+    <PackageReference Include="MSTest.TestFramework" />
+    <PackageReference Include="Moq" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Payments.Sattleme/Payments.Sattleme.csproj" />
+    <ProjectReference Include="../../src/Embedded/Checkout/Payments.Sattleme.Sdk.csproj" />
+    <ProjectReference Include="../../src/Embedded/Secp256k1/Payments.Sattleme.Secp256k1.csproj" />
+    <ProjectReference Include="../../src/Embedded/QrCode/Payments.Sattleme.QrCode.csproj" />
+    <ProjectReference Include="../../tools/Sattleme.Grand.Pins/Sattleme.Grand.Pins.csproj" />
+    <!-- GrandNode's services and handlers the test shop runs (the plugin compiles against their interfaces only). -->
+    <ProjectReference Include="$(GrandNodeSrc)Business/Grand.Business.Checkout/Grand.Business.Checkout.csproj" />
+    <ProjectReference Include="$(GrandNodeSrc)Business/Grand.Business.Common/Grand.Business.Common.csproj" />
+    <ProjectReference Include="$(GrandNodeSrc)Business/Grand.Business.Messages/Grand.Business.Messages.csproj" />
+    <ProjectReference Include="$(GrandNodeSrc)Web/Grand.Web.Common/Grand.Web.Common.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>RepositoryRoot</_Parameter1>
+      <_Parameter2>$(RepositoryRoot)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>PluginPackage</_Parameter1>
+      <_Parameter2>$(RepositoryRoot)artifacts/$(Configuration)/</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>Version</_Parameter1>
+      <_Parameter2>$(Version)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>GrandNodeSrc</_Parameter1>
+      <_Parameter2>$(GrandNodeSrc)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <!--
+    GrandNode's packages bring native libraries for every platform (SkiaSharp's, hundreds of
+    megabytes) that no test loads: they are not copied to the tests' output.
+  -->
+  <Target Name="LeaveOutNativeLibraries" AfterTargets="ResolvePackageAssets">
+    <ItemGroup>
+      <RuntimeTargetsCopyLocalItems Remove="@(RuntimeTargetsCopyLocalItems)" Condition="'%(RuntimeTargetsCopyLocalItems.AssetType)' == 'native'" />
+      <NativeCopyLocalItems Remove="@(NativeCopyLocalItems)" />
+    </ItemGroup>
+  </Target>
+
+</Project>

@@ -1,0 +1,526 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The texts of the sattle.me payment plugin, in GrandNode's language format (Admin, Languages, Import). -->
+<Language Name="English">
+  <Resource Name="Plugins.Payments.Sattleme.AdditionalFee.Range" Area="Plugin">
+    <Value>The additional fee is 0 or more.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.Address" Area="Plugin">
+    <Value>Deposit address</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.Amount" Area="Plugin">
+    <Value>Amount</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.Confirmations" Area="Plugin">
+    <Value>Confirmations</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.Created" Area="Plugin">
+    <Value>Made</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.Error" Area="Plugin">
+    <Value>Last error</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.Expires" Area="Plugin">
+    <Value>Ends</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.LastCheck" Area="Plugin">
+    <Value>Last check</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.NextCheck" Area="Plugin">
+    <Value>Next check</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.NoInvoice" Area="Plugin">
+    <Value>No Bitcoin invoice was made for this order.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.Note" Area="Plugin">
+    <Value>Note in the sattle.me app</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.PaymentHash" Area="Plugin">
+    <Value>Payment hash (SHA-256 of the preimage):</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.Preimages" Area="Plugin">
+    <Value>Proof of payment (preimage)</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.Privacy" Area="Plugin">
+    <Value>Personal data</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.ProofOfInvoice" Area="Plugin">
+    <Value>this invoice's Lightning invoice</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.ProofOfRest" Area="Plugin">
+    <Value>a Lightning invoice of the rest of an underpayment</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.Rate" Area="Plugin">
+    <Value>Exchange rate</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.RateValue" Area="Plugin">
+    <Value>1 BTC = {0} {1} (source: {2}, {3})</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.Received" Area="Plugin">
+    <Value>Received</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.ReceivedLightning" Area="Plugin">
+    <Value>{0} sats, in Lightning (its Lightning invoice)</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.ReceivedMixed" Area="Plugin">
+    <Value>{0} sats in all, on-chain and in Lightning (the rest of an underpayment)</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.ReceivedOnchain" Area="Plugin">
+    <Value>{0} sats, on-chain</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.Reference" Area="Plugin">
+    <Value>Reference</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.Refunds" Area="Plugin">
+    <Value>Refunds are not automatic: a Lightning payment can only be refunded to an invoice of the customer's, an on-chain one to an address of theirs. Refund the customer from your wallet, then record it in GrandNode (the order's payment transaction: Refund offline).</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.Shredded" Area="Plugin">
+    <Value>The customer's personal data was removed: the address and the transactions are no longer kept.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.State" Area="Plugin">
+    <Value>State</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.Title" Area="Plugin">
+    <Value>Bitcoin payment (sattle.me)</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.Transactions" Area="Plugin">
+    <Value>Transactions</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.TransactionsAtAddress" Area="Plugin">
+    <Value>The status of an underpayment lists none: they are those of the deposit address, on its page:</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.Warning.Confirming" Area="Plugin">
+    <Value>A Bitcoin payment of this order is being confirmed: the order cannot be cancelled until it is settled.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Admin.Warning.Payable" Area="Plugin">
+    <Value>This order's Bitcoin invoice can still be paid until {0}: the order cannot be cancelled before then.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Alert.Subject" Area="Plugin">
+    <Value>Order {0}: a Bitcoin payment to settle by hand</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Checkout.Description" Area="Plugin">
+    <Value>Pay in bitcoin, with Lightning or on-chain.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Configure.Intro" Area="Plugin">
+    <Value>Customers pay in bitcoin, with Lightning or on-chain, straight to your sattle.me wallet, on a page of your shop. Create an integration in the sattle.me app, then enter its key here.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Configure.Texts" Area="Plugin">
+    <Value>The payment method's name and description at checkout, in each language of the shop. Empty: the plugin's own texts.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Configure.Title" Area="Plugin">
+    <Value>Bitcoin payments (sattle.me)</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Currency.Unsupported" Area="Plugin">
+    <Value>Customers who pay in {0} are not offered Bitcoin payments: sattle.me does not convert these currencies.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Enabled.NeedsKey" Area="Plugin">
+    <Value>Save an integration key before you enable Bitcoin payments.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Error.Checking" Area="Plugin">
+    <Value>The time to pay this order's Bitcoin invoice is over, and its payment is being checked. Please try again in a few minutes.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Error.Confirming" Area="Plugin">
+    <Value>A Bitcoin payment of this order is being confirmed.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Error.Deadline" Area="Plugin">
+    <Value>Too little time is left to pay this order with Bitcoin before the shop cancels unpaid orders. Please choose another payment method, or contact the shop.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Error.NotPayable" Area="Plugin">
+    <Value>This order cannot be paid with Bitcoin. Please choose another payment method.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Error.NotPending" Area="Plugin">
+    <Value>This order is not waiting for a payment.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Error.Pending" Area="Plugin">
+    <Value>This order has a Bitcoin invoice that can be paid until {0}. Please pay it, or try again after that time.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Error.TryAgain" Area="Plugin">
+    <Value>The Bitcoin invoice could not be made right now. Please try again in a moment.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Error.Unavailable" Area="Plugin">
+    <Value>Bitcoin payments are not available right now. Please choose another payment method.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Error.Underpaid" Area="Plugin">
+    <Value>Less than the amount reached the merchant's wallet in time: the merchant will contact you to settle it.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.ErrorCode.apply" Area="Plugin">
+    <Value>GrandNode could not update the order: the next check tries again.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.ErrorCode.busy" Area="Plugin">
+    <Value>Another request was making this order's invoice.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.ErrorCode.channel_not_found" Area="Plugin">
+    <Value>The integration could not be found on its relays.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.ErrorCode.checkout_unavailable" Area="Plugin">
+    <Value>The merchant's app gives no checkout page.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.ErrorCode.currency" Area="Plugin">
+    <Value>The order's currency or amount cannot be paid with Bitcoin.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.ErrorCode.deadline" Area="Plugin">
+    <Value>Too little time was left before the shop cancels the order unpaid (the task Cancel unpaid and pending orders): no invoice was made.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.ErrorCode.error" Area="Plugin">
+    <Value>An unexpected error: see the shop's server log.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.ErrorCode.invalid_invoice" Area="Plugin">
+    <Value>The stored invoice is damaged.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.ErrorCode.invalid_key" Area="Plugin">
+    <Value>The integration key is not valid.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.ErrorCode.invalid_option" Area="Plugin">
+    <Value>The plugin's options for the sattle.me service are not valid.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.ErrorCode.invalid_order" Area="Plugin">
+    <Value>The order cannot be paid with Bitcoin (its amount is outside the merchant's limits).</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.ErrorCode.mismatch" Area="Plugin">
+    <Value>The invoice made was not of the order's amount: it was not shown.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.ErrorCode.network" Area="Plugin">
+    <Value>The sattle.me service (the merchant's relays, the Lightning address, the rate sources, or the block explorer: mempool.space or the merchant's Bitcoin node) could not be reached.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.ErrorCode.no_key" Area="Plugin">
+    <Value>No integration key is set for the store, or the one saved cannot be read.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.ErrorCode.onchain_unavailable" Area="Plugin">
+    <Value>No deposit address was available for this amount: try again later (opening the sattle.me app adds addresses).</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.ErrorCode.rate" Area="Plugin">
+    <Value>The exchange rate could not be read.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.ErrorCode.revoked" Area="Plugin">
+    <Value>The integration was removed in the sattle.me app.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.ErrorCode.timeout" Area="Plugin">
+    <Value>The sattle.me service took too long to answer.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.ErrorCode.unsupported_currency" Area="Plugin">
+    <Value>The order's currency is not one sattle.me converts.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Fields.AdditionalFee" Area="Plugin">
+    <Value>Additional fee</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Fields.AdditionalFee.Hint" Area="Plugin">
+    <Value>A fee added to orders paid with Bitcoin, in the shop's primary currency, or a percentage (below).</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Fields.AdditionalFeePercentage" Area="Plugin">
+    <Value>Additional fee as a percentage</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Fields.AdditionalFeePercentage.Hint" Area="Plugin">
+    <Value>The additional fee is a percentage of the cart's subtotal.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Fields.Description" Area="Plugin">
+    <Value>Description at checkout</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Fields.Description.Hint" Area="Plugin">
+    <Value>What the checkout says of the payment method, as plain text, in this language. Empty: a short text on paying with bitcoin.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Fields.DisplayOrder" Area="Plugin">
+    <Value>Display order</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Fields.DisplayOrder.Hint" Area="Plugin">
+    <Value>The payment method's place in the checkout's list: the lowest first.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Fields.Enabled" Area="Plugin">
+    <Value>Enabled</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Fields.Enabled.Hint" Area="Plugin">
+    <Value>Offer Bitcoin payments at checkout, in the stores of this configuration (GrandNode's list of active payment methods). It needs an integration key.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Fields.IntegrationKey" Area="Plugin">
+    <Value>Integration key</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Fields.IntegrationKey.Hint" Area="Plugin">
+    <Value>The secret key of the integration you made in the sattle.me app (sattleme_ck_…). It is checked when you save it, stored encrypted, and never shown again: enter a new one to replace it.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Fields.MinutesToPay" Area="Plugin">
+    <Value>Time to pay (minutes)</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Fields.MinutesToPay.Hint" Area="Plugin">
+    <Value>How long the customer has to pay an invoice: 1 to 60 minutes.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Fields.RemoveKey" Area="Plugin">
+    <Value>Remove the key</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Fields.RemoveKey.Hint" Area="Plugin">
+    <Value>Removes the key saved in this configuration: Bitcoin payments are no longer offered there until a new key is saved.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Fields.Title" Area="Plugin">
+    <Value>Name at checkout</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Fields.Title.Hint" Area="Plugin">
+    <Value>The payment method's name at checkout, in this language.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.FriendlyName" Area="Plugin">
+    <Value>Bitcoin</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Key.Invalid" Area="Plugin">
+    <Value>This is not the secret key of a sattle.me integration: copy the whole key from the app, sattleme_ck_ included.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Key.Newer" Area="Plugin">
+    <Value>This integration needs a newer version of the sattle.me plugin: update the plugin.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Key.None" Area="Plugin">
+    <Value>No key is saved.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Key.NotFound" Area="Plugin">
+    <Value>This integration could not be found: open the sattle.me app, check the key, and try again.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Key.Revoked" Area="Plugin">
+    <Value>This integration was removed in the sattle.me app: create a new integration, and enter its key.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Key.Saved" Area="Plugin">
+    <Value>A key is saved.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Key.Unreadable" Area="Plugin">
+    <Value>A key is saved, and it cannot be read (the shop's data protection keys changed: App_Data/DataProtectionKeys by default): enter the key again.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Key.Unverified" Area="Plugin">
+    <Value>This key could not be verified: the shop's server could not reach the sattle.me service. Check its outbound connections, and try again.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Key.Verified" Area="Plugin">
+    <Value>Saved. The integration key of {0} is verified.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.MinutesToPay.Range" Area="Plugin">
+    <Value>The time to pay is 1 to 60 minutes.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Note.Abandoned" Area="Plugin">
+    <Value>Bitcoin invoice {0}: no final status after {1} days, its checks stopped. Settle the order by hand (its transactions are in the order's Bitcoin payment tab).</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Note.Created" Area="Plugin">
+    <Value>Bitcoin invoice {0} made: {1} sats.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Note.Expired" Area="Plugin">
+    <Value>Bitcoin invoice {0} ended unpaid.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Note.Failed" Area="Plugin">
+    <Value>No Bitcoin invoice could be made ({0}): {1}</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Note.KeptFromCancellation" Area="Plugin">
+    <Value>The order was not cancelled: its Bitcoin invoice can still be paid, or its payment is being confirmed. It can be cancelled once the payment is settled.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Note.KeptFromCancellationReceived" Area="Plugin">
+    <Value>The order was not cancelled: bitcoin came for it (paid, or an underpayment that reached your wallet). Settle it with the customer; you may cancel it yourself (Cancel order) once settled.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Note.PaidCancelled" Area="Plugin">
+    <Value>Bitcoin invoice {0} was paid ({1} sats) after the order was cancelled: the bitcoin reached your wallet. Refund the customer, or restore the order (Change status) and mark it paid by hand.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Note.PaidLightning" Area="Plugin">
+    <Value>Bitcoin invoice {0} paid in Lightning: its Lightning invoice of {1} sats.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Note.PaidMixed" Area="Plugin">
+    <Value>Bitcoin invoice {0} paid on-chain and in Lightning (the rest of an underpayment): {1} sats came in time in all for its {2} sats (on-chain transactions: {3}; Lightning invoices of the rest paid: {4}).</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Note.PaidNotMarked" Area="Plugin">
+    <Value>Bitcoin invoice {0} was paid ({1} sats), and GrandNode cannot mark this order paid in its current state: settle it by hand.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Note.PaidOnchain" Area="Plugin">
+    <Value>Bitcoin invoice {0} paid on-chain: {1} sats came in time for its {2} sats (on-chain transactions: {3}).</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Note.PaidOtherTotal" Area="Plugin">
+    <Value>Bitcoin invoice {0} was paid: {1} sats, for {2}. The order owes {3} now (its total or its payment changed since): it was not marked paid, its payment stays pending. Settle the difference with the customer, then mark the order paid by hand.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Note.PaidOver" Area="Plugin">
+    <Value>Bitcoin invoice {0}: {1} sats more than its amount came (an overpayment, in your wallet).</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Note.PaidShort" Area="Plugin">
+    <Value>Bitcoin invoice {0}: {1} sats short of its amount, accepted as paying it in full by your tolerance or your acceptance in the sattle.me app.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Note.PaidTwice" Area="Plugin">
+    <Value>Bitcoin invoice {0} was paid ({1} sats), and the order was already paid otherwise: refund the customer one of the payments.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Note.Unconfirmed" Area="Plugin">
+    <Value>Bitcoin invoice {0}: {1} sats came in time for its {2} sats, on-chain (with the Lightning payment of the rest of an underpayment, if one was made); the on-chain payment is being confirmed ({3} of 3 confirmations).</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Note.Underpaid" Area="Plugin">
+    <Value>Bitcoin invoice {0} ended underpaid: {1} of {2} sats came and reached your wallet. The order is not paid: settle it with the customer.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Order.Pay" Area="Plugin">
+    <Value>Open the payment page</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Order.Status.arrived" Area="Plugin">
+    <Value>your payment arrived.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Order.Status.cancelled" Area="Plugin">
+    <Value>the order was cancelled.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Order.Status.ended" Area="Plugin">
+    <Value>the time to pay is over, the payment is being checked.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Order.Status.expired" Area="Plugin">
+    <Value>the invoice was not paid in time.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Order.Status.expiredUnderpaid" Area="Plugin">
+    <Value>only {0} of {1} sats came in time: the payment is not complete. The merchant will contact you to settle it.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Order.Status.none" Area="Plugin">
+    <Value>no invoice to pay.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Order.Status.open" Area="Plugin">
+    <Value>waiting for your payment, until {0}.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Order.Status.paid" Area="Plugin">
+    <Value>paid.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Order.Status.review" Area="Plugin">
+    <Value>your payment arrived, the merchant checks the order.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Order.Status.unconfirmed" Area="Plugin">
+    <Value>your payment is being confirmed.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Order.Status.underpaid" Area="Plugin">
+    <Value>less than the amount came: the rest is to pay, until {0}.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Order.Title" Area="Plugin">
+    <Value>Bitcoin payment:</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.Address" Area="Plugin">
+    <Value>Bitcoin address</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.Amount" Area="Plugin">
+    <Value>Amount</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.Arrived" Area="Plugin">
+    <Value>Your payment arrived: your order is being marked paid.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.BackToOrder" Area="Plugin">
+    <Value>Back to the order</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.Cancelled" Area="Plugin">
+    <Value>This order was cancelled.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.CanClose" Area="Plugin">
+    <Value>You can close this page: your order is marked paid once the payment is confirmed.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.Check" Area="Plugin">
+    <Value>Check the payment</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.Confirmations" Area="Plugin">
+    <Value>Confirmations: {0} of 3.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.Copied" Area="Plugin">
+    <Value>Copied</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.CopyAddress" Area="Plugin">
+    <Value>Copy the address</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.CopyLightning" Area="Plugin">
+    <Value>Copy the invoice</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.Ended" Area="Plugin">
+    <Value>The time to pay this invoice is over.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.EndedChecking" Area="Plugin">
+    <Value>If you paid it, your payment is being checked: this page says so shortly.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.Expired" Area="Plugin">
+    <Value>This invoice was not paid in time.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.ExpiredUnderpaid" Area="Plugin">
+    <Value>Only {0} of {1} sats came in time: the payment is not complete. The merchant will contact you to settle it.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.GetInvoice" Area="Plugin">
+    <Value>Get an invoice</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.LightningInvoice" Area="Plugin">
+    <Value>Lightning invoice</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.NewInvoice" Area="Plugin">
+    <Value>Get a new invoice</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.None" Area="Plugin">
+    <Value>This order has no Bitcoin invoice to pay right now.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.OnchainNote" Area="Plugin">
+    <Value>A payment on-chain is confirmed in about 30 minutes, a Lightning payment at once.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.OpenWallet" Area="Plugin">
+    <Value>Open in wallet</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.OrderTotal" Area="Plugin">
+    <Value>Order total: {0}</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.Paid" Area="Plugin">
+    <Value>Thank you: your order is paid.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.QrLabel" Area="Plugin">
+    <Value>QR code of the Bitcoin payment</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.RemainingAmount" Area="Plugin">
+    <Value>Left to pay</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.RestPreparing" Area="Plugin">
+    <Value>Less than the amount came: the invoice of the rest is being prepared. This page updates by itself.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.Review" Area="Plugin">
+    <Value>Your payment arrived. The merchant checks your order and confirms it with you.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.Scan" Area="Plugin">
+    <Value>Scan the QR code with your Bitcoin wallet, or open your wallet on this device.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.SendExactly" Area="Plugin">
+    <Value>On-chain: send exactly {0} BTC to this address, in one transaction.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.TimeLeft" Area="Plugin">
+    <Value>Time left</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.Title" Area="Plugin">
+    <Value>Pay order {0}</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.Unconfirmed" Area="Plugin">
+    <Value>Your payment of {0} sats arrived and is being confirmed by the Bitcoin network.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.Underpaid" Area="Plugin">
+    <Value>{0} of {1} sats came on-chain: pay the rest below.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.Until" Area="Plugin">
+    <Value>until {0}</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Pay.Updates" Area="Plugin">
+    <Value>This page updates by itself once you paid.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.PaymentInfo.Next" Area="Plugin">
+    <Value>Once you confirm the order, you pay it on the next page: scan its QR code with your Bitcoin wallet. You have {0} minutes.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.PaymentInfo.NextOneMinute" Area="Plugin">
+    <Value>Once you confirm the order, you pay it on the next page: scan its QR code with your Bitcoin wallet. You have {0} minute.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.State.abandoned" Area="Plugin">
+    <Value>Checks stopped: no final status after 90 days. Settle the order by hand.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.State.expired" Area="Plugin">
+    <Value>Ended unpaid</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.State.expiredUnderpaid" Area="Plugin">
+    <Value>Ended underpaid</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.State.none" Area="Plugin">
+    <Value>No invoice (the try failed)</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.State.open" Area="Plugin">
+    <Value>Waiting for the payment</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.State.paid" Area="Plugin">
+    <Value>Paid</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.State.unchecked" Area="Plugin">
+    <Value>Waiting for its first check</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.State.uncheckedFailed" Area="Plugin">
+    <Value>No status read yet: its last check failed, it is checked again</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.State.unconfirmed" Area="Plugin">
+    <Value>Being confirmed</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Uninstall.Pending" Area="Plugin">
+    <Value>The plugin cannot be uninstalled while {0} Bitcoin invoices may still be paid or are being confirmed: wait until they are settled.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Uninstall.PendingOne" Area="Plugin">
+    <Value>The plugin cannot be uninstalled while {0} Bitcoin invoice may still be paid or is being confirmed: wait until it is settled.</Value>
+  </Resource>
+  <Resource Name="Plugins.Payments.Sattleme.Widget.Name" Area="Plugin">
+    <Value>Bitcoin payment (sattle.me): the blocks of the order pages</Value>
+  </Resource>
+</Language>
